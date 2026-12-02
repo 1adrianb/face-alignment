@@ -342,7 +342,7 @@ def get_image(image_or_path):
 
     if image.ndim == 2:
         image = color.gray2rgb(image)
-    elif image.ndim == 4:
+    elif image.ndim == 3 and image.shape[2] == 4:
         image = image[..., :3]
 
     return image
